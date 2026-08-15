@@ -1,0 +1,4 @@
+node_modules/
+fraud_reports.db
+.env
+.DS_Store

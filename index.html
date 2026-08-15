@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPI Shield - Fraud Reporting Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <h1>UPI Shield</h1>
+      <p>Digital Payment Fraud Reporting Portal</p>
+    </div>
+    <button class="primary-btn" onclick="openForm()">+ New Report</button>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <div>
+        <span class="small-label">DIGITAL SAFETY</span>
+        <h2>Report suspicious UPI & payment activity</h2>
+        <p>
+          Submit, track and manage reports related to scams, phishing,
+          fake customer-care calls and unauthorized digital payments.
+        </p>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span>Total Reports</span>
+        <strong id="totalReports">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Under Review</span>
+        <strong id="reviewReports">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Resolved</span>
+        <strong id="resolvedReports">0</strong>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchBox" type="text" placeholder="Search by name, transaction ID or description...">
+
+      <select id="typeFilter">
+        <option value="">All incident types</option>
+        <option value="UPI Scam">UPI Scam</option>
+        <option value="Phishing">Phishing</option>
+        <option value="Fake Customer Care">Fake Customer Care</option>
+        <option value="Unauthorized Transaction">Unauthorized Transaction</option>
+        <option value="QR Code Scam">QR Code Scam</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">All statuses</option>
+        <option value="Submitted">Submitted</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+
+      <button class="secondary-btn" onclick="loadReports()">Filter</button>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2>Reported Incidents</h2>
+          <p>Recently submitted fraud reports</p>
+        </div>
+      </div>
+
+      <div id="message"></div>
+      <div id="reportList" class="report-grid"></div>
+    </section>
+
+  </main>
+
+  <div id="formModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 id="formTitle">New Fraud Report</h2>
+          <p>Enter the details of the incident.</p>
+        </div>
+        <button class="close-btn" onclick="closeForm()">×</button>
+      </div>
+
+      <form id="reportForm">
+        <input type="hidden" id="reportId">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Reporter Name *</label>
+            <input id="reporterName" required>
+          </div>
+
+          <div class="form-group">
+            <label>Contact Information *</label>
+            <input id="contact" required placeholder="Phone or email">
+          </div>
+
+          <div class="form-group">
+            <label>Incident Date *</label>
+            <input id="incidentDate" type="date" required>
+          </div>
+
+          <div class="form-group">
+            <label>Transaction / UTR ID</label>
+            <input id="transactionId" placeholder="Optional">
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method *</label>
+            <select id="paymentMethod" required>
+              <option value="">Select method</option>
+              <option>UPI</option>
+              <option>Bank Transfer</option>
+              <option>Debit Card</option>
+              <option>Credit Card</option>
+              <option>Wallet</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Amount Involved (₹) *</label>
+            <input id="amount" type="number" min="0" step="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label>Incident Type *</label>
+            <select id="incidentType" required>
+              <option value="">Select type</option>
+              <option>UPI Scam</option>
+              <option>Phishing</option>
+              <option>Fake Customer Care</option>
+              <option>Unauthorized Transaction</option>
+              <option>QR Code Scam</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label>Description *</label>
+            <textarea id="description" rows="4" required
+              placeholder="Explain what happened..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Additional Information</label>
+            <textarea id="extraInfo" rows="3"
+              placeholder="Any other useful information"></textarea>
+          </div>
+
+          <div class="form-group" id="statusGroup" style="display:none;">
+            <label>Status</label>
+            <select id="status">
+              <option>Submitted</option>
+              <option>Under Review</option>
+              <option>Resolved</option>
+              <option>Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" onclick="closeForm()">Cancel</button>
+          <button type="submit" class="primary-btn">Save Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detailsModal" class="modal hidden">
+    <div class="modal-box details-box">
+      <div class="modal-header">
+        <div>
+          <h2>Report Details</h2>
+          <p id="detailsSub"></p>
+        </div>
+        <button class="close-btn" onclick="closeDetails()">×</button>
+      </div>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
