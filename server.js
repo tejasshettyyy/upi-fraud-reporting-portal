@@ -290,6 +290,8 @@ app.delete("/api/reports/:id", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`UPI Fraud Portal running at http://localhost:${PORT}`);
+const HOST = "0.0.0.0";
+
+app.listen(process.env.PORT || PORT, HOST, () => {
+  console.log(`UPI Fraud Portal running on port ${process.env.PORT || PORT}`);
 });
